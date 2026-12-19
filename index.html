@@ -34,7 +34,6 @@
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
     }
-
     .surface-card {
       background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(14px);
@@ -42,38 +41,29 @@
       border: 1px solid rgba(51, 65, 85, 0.55);
       box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
     }
-
     .surface-inset {
       background: rgba(10, 16, 28, 0.9);
       border: 1px solid rgba(51, 65, 85, 0.5);
     }
-
     .list-item-btn:hover {
       border-color: rgba(56, 189, 248, 0.45);
       background: rgba(20, 31, 52, 0.95);
     }
-
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-view { animation: fadeSlide 0.2s ease-out; }
-
     @keyframes sheetUp {
       from { opacity: 0; transform: translateY(28px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-sheet { animation: sheetUp 0.22s ease-out; }
-
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.45); border-radius: 999px; }
-
     input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   </style>
 </head>
 <body class="py-5 px-3.5 sm:px-5 pb-28 antialiased">
@@ -82,20 +72,14 @@
     <!-- ================= ONBOARDING / WELCOME SCREEN ================= -->
     <div id="onboardingScreen" class="space-y-4 animate-view">
       <header class="surface-card rounded-2xl p-6 text-center ring-1 ring-sky-500/20">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25 mb-3.5 text-2xl">
-          🔥
-        </div>
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25 mb-3.5 text-2xl">🔥</div>
         <h1 class="text-lg font-extrabold tracking-wide text-white">SR GAME STATION</h1>
         <p class="text-xs text-slate-400 mt-1">Sistem Informasi Stok Supplier · V2</p>
       </header>
 
       <div class="surface-card rounded-xl p-1 grid grid-cols-2 gap-1">
-        <button id="onboardTabRules" onclick="switchOnboardTab('rules')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm">
-          📜 Ketentuan Supplier
-        </button>
-        <button id="onboardTabGuide" onclick="switchOnboardTab('guide')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">
-          📖 Panduan Penggunaan
-        </button>
+        <button id="onboardTabRules" onclick="switchOnboardTab('rules')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm">📜 Ketentuan Supplier</button>
+        <button id="onboardTabGuide" onclick="switchOnboardTab('guide')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">📖 Panduan Penggunaan</button>
       </div>
 
       <section id="onboardRulesPanel" class="surface-card rounded-2xl p-4 sm:p-5 space-y-3 animate-view">
@@ -103,7 +87,6 @@
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">📜 Ketentuan Supplier</h2>
           <span class="text-[11px] font-mono text-sky-400">5 Poin Utama</span>
         </div>
-
         <div class="space-y-2.5">
           <div class="surface-inset rounded-xl p-3.5 flex items-start gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-sm shrink-0">✅</span>
@@ -148,7 +131,6 @@
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">📖 Panduan Penggunaan</h2>
           <span class="text-[11px] font-mono text-emerald-400">4 Langkah</span>
         </div>
-
         <div class="space-y-2.5">
           <div class="surface-inset rounded-xl p-3.5 flex items-start gap-3">
             <span class="w-8 h-8 rounded-lg bg-sky-600/20 border border-sky-500/30 flex items-center justify-center text-sm shrink-0">🎮</span>
@@ -199,9 +181,7 @@
       <header class="surface-card rounded-2xl p-4">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shrink-0 shadow-md shadow-sky-500/20 text-lg">
-              🔥
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shrink-0 shadow-md shadow-sky-500/20 text-lg">🔥</div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <h1 class="text-sm font-bold tracking-wide text-white truncate">SR GAME STATION</h1>
@@ -214,28 +194,18 @@
               </p>
             </div>
           </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btnRoleSwitch" onclick="toggleSimRole()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-[11px] font-semibold text-amber-300 transition">
-              👑 Admin
-            </button>
-            <button onclick="openOnboardingScreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">
-              ℹ️ Panduan
-            </button>
-          </div>
+          <button onclick="openOnboardingScreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition shrink-0">ℹ️ Panduan</button>
         </div>
       </header>
 
       <!-- Main Navigation Tabs -->
-      <nav id="mainNav" class="surface-card rounded-xl p-1 grid grid-cols-3 gap-1">
-        <button id="tabInput" onclick="switchTab('input')" class="py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all bg-sky-600 text-white shadow-sm">
-          ➕ Input Stok
-        </button>
+      <nav id="mainNav" class="surface-card rounded-xl p-1 grid grid-cols-2 gap-1">
+        <button id="tabInput" onclick="switchTab('input')" class="py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all bg-sky-600 text-white shadow-sm">➕ Input Stok</button>
         <button id="tabList" onclick="switchTab('list')" class="py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5">
           <span>📦 Stok Saya</span>
-          <span id="tabCountBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">3</span>
+          <span id="tabCountBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">0</span>
         </button>
-        <button id="tabAdmin" onclick="switchTab('admin')" class="py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-amber-300 flex items-center justify-center gap-1">
+        <button id="tabAdmin" onclick="switchTab('admin')" class="hidden py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-amber-300 flex items-center justify-center gap-1">
           <span>👑 Admin</span>
         </button>
       </nav>
@@ -246,36 +216,23 @@
           <div class="grid grid-cols-4 gap-2" id="stepperBar"></div>
         </div>
 
-        <!-- STEP 1: GAME -->
         <section id="step1" class="animate-view space-y-3">
           <div id="quickRelistBox" class="hidden surface-inset rounded-xl p-3 flex items-center justify-between gap-2 border-sky-500/30 bg-sky-950/20">
             <div class="min-w-0">
               <div class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">⚡ Input Terakhir</div>
               <div id="quickRelistText" class="text-xs font-semibold text-white truncate mt-0.5"></div>
             </div>
-            <button onclick="useQuickRelist()" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">
-              Input Ulang
-            </button>
+            <button onclick="useQuickRelist()" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">Input Ulang</button>
           </div>
-
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">🎮 Pilih Game / Cari Cepat</h2>
-            <span id="gameCountLbl" class="text-[11px] font-mono text-slate-400">9 Game</span>
+            <span id="gameCountLbl" class="text-[11px] font-mono text-slate-400">0 Game</span>
           </div>
-
-          <input
-            id="searchGameInput"
-            type="text"
-            placeholder="🔍 Cari game atau langsung nama server (mis: Siel, Whitemane)..."
-            oninput="renderGames()"
-            class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
-          />
-
+          <input id="searchGameInput" type="text" placeholder="🔍 Cari game atau langsung nama server..." oninput="renderGames()" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
           <div id="globalSearchResults" class="hidden space-y-1.5 pb-2 border-b border-slate-800/80"></div>
           <div id="gameListContainer" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
         </section>
 
-        <!-- STEP 2: REGION -->
         <section id="step2" class="hidden animate-view space-y-3">
           <div class="flex items-center justify-between">
             <button onclick="goStep(1)" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">↩️ Ganti Game</button>
@@ -285,7 +242,6 @@
           <div id="regionListContainer" class="grid grid-cols-1 gap-2"></div>
         </section>
 
-        <!-- STEP 3: SERVER -->
         <section id="step3" class="hidden animate-view space-y-3">
           <div class="flex items-center justify-between">
             <button onclick="goStep(2)" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">↩️ Ganti Region</button>
@@ -295,51 +251,31 @@
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">🖥️ Pilih Server</h2>
             <span id="unitHintBadge" class="text-[10.5px] font-mono font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Per 1</span>
           </div>
-          <input
-            id="searchServerInput"
-            type="text"
-            placeholder="🔍 Cari nama server..."
-            oninput="renderServers()"
-            class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
-          />
+          <input id="searchServerInput" type="text" placeholder="🔍 Cari nama server..." oninput="renderServers()" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
           <div id="serverListContainer" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
         </section>
 
-        <!-- STEP 4: DETAIL -->
         <section id="step4" class="hidden animate-view space-y-4">
           <div class="flex items-center justify-between">
             <button onclick="goStep(3)" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">↩️ Ganti Server</button>
             <span class="text-[11px] text-slate-400">💰 Detail Stok</span>
           </div>
-
           <div class="surface-inset rounded-xl p-3.5 flex items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Ringkasan Pilihan</div>
               <div id="summaryGame" class="text-sm font-bold text-white truncate mt-0.5"></div>
-              <div class="text-xs text-slate-400 font-mono mt-0.5">
-                <span id="summaryRegion"></span> · <span id="summaryServer" class="text-slate-200"></span>
-              </div>
+              <div class="text-xs text-slate-400 font-mono mt-0.5"><span id="summaryRegion"></span> · <span id="summaryServer" class="text-slate-200"></span></div>
             </div>
             <span id="summaryUnit" class="shrink-0 text-[10.5px] font-mono font-medium px-2 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700"></span>
           </div>
-
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <label for="inputStok" class="text-xs font-semibold text-slate-200">💰 Jumlah Stok</label>
               <span id="stokLivePreview" class="text-[11px] font-mono text-sky-400">Format: 0</span>
             </div>
-            <input
-              id="inputStok"
-              type="number"
-              min="1"
-              max="99999999"
-              placeholder="Masukkan angka bulat tanpa titik atau koma"
-              oninput="updateStokPreview()"
-              class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm font-mono font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
-            />
+            <input id="inputStok" type="number" min="1" max="99999999" placeholder="Masukkan angka bulat tanpa titik atau koma" oninput="updateStokPreview()" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm font-mono font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
             <p id="stokGuideText" class="text-[11px] text-slate-400 leading-relaxed"></p>
           </div>
-
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label for="inputJam" class="text-xs font-semibold text-slate-200">⏰ Jam Offline (Batas Aktif)</label>
@@ -352,7 +288,6 @@
               <button type="button" onclick="setJamPreset('inputJam', '23:59')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-slate-200 transition">🌙 23:59</button>
             </div>
           </div>
-
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label for="inputCatatan" class="text-xs font-semibold text-slate-200">📝 Catatan Metode (Opsional)</label>
@@ -365,7 +300,6 @@
               <button type="button" onclick="setNoteTag('inputCatatan', 'charCounter', 'Guild Bank')" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-slate-300 transition">Guild Bank</button>
             </div>
           </div>
-
           <div class="space-y-2 pt-1">
             <button onclick="saveNewStock(false)" class="w-full py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-sky-600 hover:bg-sky-500 shadow-sm transition active:scale-[0.99]">✅ Simpan Stok</button>
             <button onclick="saveNewStock(true)" class="w-full py-2.5 rounded-xl font-semibold text-xs text-sky-300 bg-sky-950/40 hover:bg-sky-900/50 border border-sky-500/30 transition active:scale-[0.99]">➕ Simpan &amp; Tambah Server Lain</button>
@@ -396,7 +330,6 @@
             </div>
             <span id="adminMaintBadge" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">ONLINE</span>
           </div>
-
           <div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-3">
             <div>
               <div class="text-xs font-semibold text-white">🛠️ Mode Pemeliharaan</div>
@@ -404,7 +337,6 @@
             </div>
             <button id="btnToggleMaint" onclick="toggleMaintenanceMode()" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Aktifkan</button>
           </div>
-
           <div class="grid grid-cols-4 gap-2">
             <div class="surface-inset rounded-xl p-2.5 text-center">
               <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Stok</div>
@@ -416,18 +348,18 @@
             </div>
             <div class="surface-inset rounded-xl p-2.5 text-center">
               <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Pending</div>
-              <div id="adminStatPending" class="text-sm font-bold font-mono text-amber-400 mt-0.5">2</div>
+              <div id="adminStatPending" class="text-sm font-bold font-mono text-amber-400 mt-0.5">0</div>
             </div>
             <div class="surface-inset rounded-xl p-2.5 text-center">
               <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Banned</div>
-              <div id="adminStatBanned" class="text-sm font-bold font-mono text-red-400 mt-0.5">1</div>
+              <div id="adminStatBanned" class="text-sm font-bold font-mono text-red-400 mt-0.5">0</div>
             </div>
           </div>
         </div>
 
         <div class="surface-card rounded-xl p-1 grid grid-cols-4 gap-1 text-[10.5px] font-semibold">
           <button id="admSubRecap" onclick="switchAdminSubTab('recap')" class="py-2 rounded-lg bg-amber-600 text-white transition">📊 Rekap</button>
-          <button id="admSubApprove" onclick="switchAdminSubTab('approve')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">✅ ACC (<span id="admPendingBadge">2</span>)</button>
+          <button id="admSubApprove" onclick="switchAdminSubTab('approve')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">✅ ACC (<span id="admPendingBadge">0</span>)</button>
           <button id="admSubBan" onclick="switchAdminSubTab('ban')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">⛔ Ban</button>
           <button id="admSubBroadcast" onclick="switchAdminSubTab('broadcast')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">📢 Info</button>
         </div>
@@ -435,10 +367,7 @@
         <div id="admPanelRecap" class="surface-card rounded-2xl p-4 space-y-3 animate-view">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">📊 Rekap Stok per Server</h3>
-            <div class="flex gap-1.5">
-              <button onclick="copyAdminRecap()" class="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">📋 Salin</button>
-              <button onclick="purgeExpiredStocks()" class="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-red-950/40 hover:bg-red-900/50 text-red-300 border border-red-500/30 transition">🧹 Bersihkan</button>
-            </div>
+            <button onclick="copyAdminRecap()" class="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">📋 Salin</button>
           </div>
           <input id="adminSearchInput" type="text" placeholder="🔍 Cari game, server, atau supplier..." oninput="renderAdminPanel()" class="w-full surface-inset rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
           <div id="adminFilterPills" class="flex flex-wrap gap-1.5"></div>
@@ -448,7 +377,7 @@
         <div id="admPanelApprove" class="hidden surface-card rounded-2xl p-4 space-y-3 animate-view">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">✅ Persetujuan Member Baru</h3>
-            <span class="text-[10.5px] font-mono text-amber-400" id="admApproveHeaderCount">2 Menunggu</span>
+            <span class="text-[10.5px] font-mono text-amber-400" id="admApproveHeaderCount">0 Menunggu</span>
           </div>
           <div id="adminPendingList" class="space-y-2"></div>
         </div>
@@ -467,10 +396,7 @@
             </div>
             <button onclick="addBanSupplier()" class="w-full py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition">⛔ Terapkan Restrict / Ban</button>
           </div>
-          <div class="space-y-2">
-            <div class="text-[10.5px] uppercase tracking-wider text-slate-400 font-semibold">Daftar Supplier Dibatasi</div>
-            <div id="adminBannedList" class="space-y-2"></div>
-          </div>
+          <div id="adminBannedList" class="space-y-2"></div>
         </div>
 
         <div id="admPanelBroadcast" class="hidden surface-card rounded-2xl p-4 space-y-3 animate-view">
@@ -505,7 +431,7 @@
           <h3 id="editModalTitle" class="text-base font-bold text-white mt-0.5"></h3>
           <p id="editModalSub" class="text-xs font-mono text-slate-400"></p>
         </div>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm transition" aria-label="Tutup">&times;</button>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm transition">&times;</button>
       </div>
       <div class="space-y-3">
         <div>
@@ -560,7 +486,6 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden">
     <div class="surface-card px-4 py-2.5 rounded-xl shadow-2xl border-slate-700 text-xs font-medium text-white flex items-center gap-3 whitespace-nowrap">
       <span id="toastText">Berhasil</span>
-      <button id="toastUndoBtn" onclick="undoLastDelete()" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-semibold transition">↩️ Batal</button>
     </div>
   </div>
 
@@ -587,6 +512,13 @@
     let MASTER_GAMES = [];
     let myStocks = [];
     let allStocksAdmin = [];
+    let pendingMembers = [];
+    let bannedSuppliers = [];
+    let broadcastLogs = [];
+    let activityLogs = [];
+    let wizard = { step: 1, gameObj: null, region: '', server: '' };
+    let editingRowIndex = null, lastInputMeta = null, isMaintenance = false, adminFilter = 'all';
+    let isAdminUser = false;
 
     function convertMasterRows(rows) {
       const map = {};
@@ -608,20 +540,13 @@
       return Object.values(map);
     }
 
-    let wizard = { step: 1, gameObj: null, region: '', server: '' };
-    let editingId = null, lastInputMeta = null, isMaintenance = false, adminFilter = 'all';
-    let currentUserRole = 'admin', lastDeletedItem = null, lastDeletedIndex = -1;
-    let pendingMembers = [
-      { id: 101, username: 'budi_gold', chatId: '882193041', time: '10:42 WIB' },
-      { id: 102, username: 'rina_farm', chatId: '774920118', time: '10:55 WIB' }
-    ];
-    let bannedSuppliers = [{ username: 'spam_akun01', duration: '3 Hari', reason: 'Stok kosong tidak di-update', date: '18/12/2026' }];
-    let broadcastLogs = [];
-    let activityLogs = [
-      { time: '10:58', text: '📦 @infostockSR memperbarui stok Whitemane (15.000).' },
-      { time: '10:55', text: '🔔 @rina_farm mengajukan permintaan akses baru.' },
-      { time: '10:42', text: '🔔 @budi_gold mengajukan permintaan akses baru.' }
-    ];
+    function applyAdminData(adminData) {
+      if (!adminData) return;
+      allStocksAdmin = adminData.allStocks || [];
+      pendingMembers = adminData.pending || [];
+      bannedSuppliers = adminData.banned || [];
+      if (isAdminUser) renderAdminPanel();
+    }
 
     function logActivity(text) {
       const now = new Date();
@@ -637,6 +562,7 @@
         : '<div class="text-slate-500 italic text-center py-2">Belum ada aktivitas tercatat.</div>';
     }
     function clearActivityLog() { activityLogs = []; renderActivityLog(); showToast('📝 Log aktivitas dibersihkan.'); }
+
     function switchAdminSubTab(tab) {
       ['recap','approve','ban','broadcast'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
@@ -661,7 +587,6 @@
       if (!document.getElementById('agreeCheckbox').checked) return;
       document.getElementById('onboardingScreen').classList.add('hidden');
       document.getElementById('mainAppContainer').classList.remove('hidden');
-      showToast('✅ Selamat datang di SR GAME STATION.');
     }
     function openOnboardingScreen() {
       document.getElementById('mainAppContainer').classList.add('hidden');
@@ -674,7 +599,9 @@
       document.getElementById('panelAdmin').classList.toggle('hidden', tab !== 'admin');
       document.getElementById('tabInput').className = tab === 'input' ? 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all bg-sky-600 text-white shadow-sm' : 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-slate-200';
       document.getElementById('tabList').className = tab === 'list' ? 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all bg-sky-600 text-white shadow-sm flex items-center justify-center gap-1.5' : 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5';
-      document.getElementById('tabAdmin').className = (currentUserRole === 'admin' ? '' : 'hidden ') + (tab === 'admin' ? 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all bg-amber-600 text-white shadow-sm flex items-center justify-center gap-1' : 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-amber-300 flex items-center justify-center gap-1');
+      if (isAdminUser) {
+        document.getElementById('tabAdmin').className = tab === 'admin' ? 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all bg-amber-600 text-white shadow-sm flex items-center justify-center gap-1' : 'py-2.5 px-2 rounded-lg text-[11.5px] font-semibold transition-all text-slate-400 hover:text-amber-300 flex items-center justify-center gap-1';
+      }
       if (tab === 'list') renderMyStocks();
       if (tab === 'admin') renderAdminPanel();
     }
@@ -711,7 +638,7 @@
 
       document.getElementById('gameListContainer').innerHTML = filtered.length
         ? filtered.map(g => `<button onclick="selectGame('${g.name.replace(/'/g,"\\'")}')" class="list-item-btn w-full surface-inset rounded-xl px-3.5 py-3 flex items-center justify-between text-left transition"><div class="flex items-center gap-3 min-w-0"><span class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-sm shrink-0">${g.icon}</span><div class="min-w-0"><div class="text-xs sm:text-sm font-semibold text-white truncate">${g.name}</div><div class="text-[11px] font-mono text-slate-400">${Object.keys(g.regions).length} Region · ${Object.values(g.regions).reduce((a,b)=>a+b.length,0)} Server</div></div></div><span class="text-slate-500 text-sm">&rsaquo;</span></button>`).join('')
-        : '<div class="text-center py-6 text-xs text-slate-500">Tidak ada nama game yang cocok.</div>';
+        : '<div class="text-center py-6 text-xs text-slate-500">Memuat daftar game atau tidak ada yang cocok...</div>';
     }
     function quickSelectGlobalServer(gn, reg, srv, exists) {
       if (exists) return showToast(`⚠️ Server ${srv} sudah terdaftar. Ubah di tab Stok Saya.`);
@@ -761,24 +688,19 @@
         const res = await callBackend('submitStock', payload);
         if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal menyimpan.'));
         myStocks = res.myStocks || [];
-        if (res.adminData) {
-          allStocksAdmin = res.adminData.allStocks || [];
-          pendingMembers = res.adminData.pending || [];
-          bannedSuppliers = res.adminData.banned || [];
-        }
+        if (res.adminData) applyAdminData(res.adminData);
         lastInputMeta = { gameName: payload.game, region: payload.region, server: payload.server, jamOffline: jam, catatan: cat };
         document.getElementById('quickRelistText').textContent = `${payload.game} · ${payload.region} · ${payload.server}`;
         document.getElementById('quickRelistBox').classList.remove('hidden');
-        updateTabBadge();
+        updateTabBadge(); logActivity(`✅ Stok baru: ${payload.game} (${payload.server}) sejumlah ${num.toLocaleString('id-ID')}.`);
         if (addMore) { showToast(`✅ ${payload.server} tersimpan! Pilih server lain.`); goStep(3); }
         else { showToast(`✅ ${payload.server} berhasil disimpan.`); goStep(1); switchTab('list'); }
-      } catch (err) {
-        showToast('❌ Gagal terhubung ke server.');
-      }
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
     function useQuickRelist() {
       if (!lastInputMeta) return;
       const g = MASTER_GAMES.find(x => x.name === lastInputMeta.gameName);
+      if (!g) return;
       wizard.gameObj = g; wizard.region = lastInputMeta.region;
       if (myStocks.some(x => x.game === g.name && x.region === wizard.region && x.server === lastInputMeta.server)) return showToast(`⚠️ Server ${lastInputMeta.server} masih aktif.`);
       selectServer(lastInputMeta.server, false);
@@ -800,19 +722,26 @@
       if (!list.length) { c.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-xs text-slate-400">${myStocks.length ? '🔍 Tidak ada stok yang cocok.' : '📦 Anda belum memiliki stok aktif.'}</div>`; return; }
       c.innerHTML = list.map((s, i) => {
         const exp = getExpiryBadge(s.jamOffline);
-        return `<div class="surface-card rounded-2xl p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs sm:text-sm font-bold text-white truncate">🔹 ${i+1}. ${s.game}</div><div class="text-[11px] font-mono text-slate-400 mt-0.5">🌐 ${s.region} · 🖥️ ${s.server}</div></div><span class="shrink-0 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${exp.cls}">${exp.label}</span></div><div class="surface-inset rounded-xl px-3 py-2 grid grid-cols-3 gap-2 text-[11px]"><div><div class="text-slate-500 text-[10px]">Stok</div><div class="font-mono font-bold text-sky-400">${s.stok.toLocaleString('id-ID')}</div></div><div><div class="text-slate-500 text-[10px]">Offline</div><div class="font-mono font-semibold text-white">${s.jamOffline} WIB</div></div><div><div class="text-slate-500 text-[10px]">Catatan</div><div class="font-medium text-slate-200 truncate">${s.catatan}</div></div></div><div class="grid grid-cols-3 gap-2"><button onclick="extendOneHour(${s.id})" class="py-2 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">⏱️ +1 Jam</button><button onclick="openEditModal(${s.id})" class="py-2 rounded-lg text-[11px] font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/30 transition">✏️ Ubah</button><button onclick="deleteOneStock(${s.id})" class="py-2 rounded-lg text-[11px] font-semibold bg-red-950/35 hover:bg-red-900/45 text-red-300 border border-red-500/30 transition">🗑️ Hapus</button></div></div>`;
+        return `<div class="surface-card rounded-2xl p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs sm:text-sm font-bold text-white truncate">🔹 ${i+1}. ${s.game}</div><div class="text-[11px] font-mono text-slate-400 mt-0.5">🌐 ${s.region} · 🖥️ ${s.server}</div></div><span class="shrink-0 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${exp.cls}">${exp.label}</span></div><div class="surface-inset rounded-xl px-3 py-2 grid grid-cols-3 gap-2 text-[11px]"><div><div class="text-slate-500 text-[10px]">Stok</div><div class="font-mono font-bold text-sky-400">${Number(s.stok).toLocaleString('id-ID')}</div></div><div><div class="text-slate-500 text-[10px]">Offline</div><div class="font-mono font-semibold text-white">${s.jamOffline} WIB</div></div><div><div class="text-slate-500 text-[10px]">Catatan</div><div class="font-medium text-slate-200 truncate">${s.catatan}</div></div></div><div class="grid grid-cols-3 gap-2"><button onclick="extendOneHour(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">⏱️ +1 Jam</button><button onclick="openEditModal(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/30 transition">✏️ Ubah</button><button onclick="deleteOneStock(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-red-950/35 hover:bg-red-900/45 text-red-300 border border-red-500/30 transition">🗑️ Hapus</button></div></div>`;
       }).join('');
     }
     function copyStockSummary() {
       if (!myStocks.length) return showToast('⚠️ Belum ada stok aktif.');
-      const txt = myStocks.map((s, i) => `${i+1}. ${s.game} (${s.region} - ${s.server}) | ${s.stok.toLocaleString('id-ID')} | Off ${s.jamOffline} WIB`).join('\n');
+      const txt = myStocks.map((s, i) => `${i+1}. ${s.game} (${s.region} - ${s.server}) | ${Number(s.stok).toLocaleString('id-ID')} | Off ${s.jamOffline} WIB`).join('\n');
       const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       showToast('📋 Rekap stok berhasil disalin!');
     }
-    function extendOneHour(id) {
-      const s = myStocks.find(x => x.id === id); if (!s) return;
-      const [h, m] = s.jamOffline.split(':').map(Number); s.jamOffline = `${String((h+1)%24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-      renderMyStocks(); showToast(`⏱️ Diperpanjang ke ${s.jamOffline} WIB.`);
+    async function extendOneHour(rowIndex) {
+      const s = myStocks.find(x => x.rowIndex === rowIndex); if (!s) return;
+      const [h, m] = s.jamOffline.split(':').map(Number);
+      const newJam = `${String((h+1)%24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+      showToast('⏳ Memperpanjang...');
+      try {
+        const res = await callBackend('updateStock', { username: USER.username, userId: USER.id, rowIndex, stok: s.stok, jamOffline: newJam, catatan: s.catatan });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        myStocks = res.myStocks || []; if (res.adminData) applyAdminData(res.adminData);
+        renderMyStocks(); showToast(`⏱️ Diperpanjang ke ${newJam} WIB.`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
     async function extendAllByOneHour() {
       if (!myStocks.length) return showToast('⚠️ Belum ada stok.');
@@ -820,97 +749,108 @@
       try {
         const res = await callBackend('extendAllStocks', { username: USER.username, userId: USER.id });
         if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
-        myStocks = res.myStocks || [];
-        renderMyStocks();
-        showToast(`⏱️ ${res.updated || myStocks.length} stok diperpanjang +1 jam.`);
-      } catch (err) {
-        showToast('❌ Gagal terhubung ke server.');
-      }
+        myStocks = res.myStocks || []; if (res.adminData) applyAdminData(res.adminData);
+        renderMyStocks(); showToast(`⏱️ ${res.updated || myStocks.length} stok diperpanjang +1 jam.`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function deleteOneStock(id) {
-      const idx = myStocks.findIndex(s => s.id === id); if (idx === -1) return;
-      lastDeletedItem = { ...myStocks[idx] }; lastDeletedIndex = idx; myStocks.splice(idx, 1);
-      updateTabBadge(); renderMyStocks(); showToast(`🗑️ ${lastDeletedItem.server} dihapus.`, true);
+    async function deleteOneStock(rowIndex) {
+      showToast('⏳ Menghapus stok...');
+      try {
+        const res = await callBackend('deleteStock', { username: USER.username, userId: USER.id, rowIndex });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        myStocks = res.myStocks || []; if (res.adminData) applyAdminData(res.adminData);
+        updateTabBadge(); renderMyStocks(); showToast('🗑️ Stok berhasil dihapus.');
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function undoLastDelete() {
-      if (!lastDeletedItem) return;
-      myStocks.splice(Math.min(Math.max(0, lastDeletedIndex), myStocks.length), 0, lastDeletedItem);
-      const r = lastDeletedItem; lastDeletedItem = null; lastDeletedIndex = -1;
-      updateTabBadge(); renderMyStocks(); showToast(`↩️ ${r.server} dipulihkan.`);
-    }
-    function toggleMaintenanceMode() {
-      isMaintenance = !isMaintenance;
+    function updateMaintBadgeUI() {
       const b = document.getElementById('adminMaintBadge'), btn = document.getElementById('btnToggleMaint');
       b.textContent = isMaintenance ? 'MAINTENANCE' : 'ONLINE';
       b.className = isMaintenance ? 'text-[10px] font-semibold px-2 py-1 rounded-lg bg-red-500/15 text-red-300 border border-red-500/25' : 'text-[10px] font-semibold px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/25';
       btn.textContent = isMaintenance ? 'Matikan' : 'Aktifkan';
-      logActivity(isMaintenance ? '🛠️ Mode Maintenance diaktifkan.' : '🟢 Sistem kembali ONLINE.');
-      showToast(isMaintenance ? '🛠️ Maintenance ON' : '🟢 Sistem ONLINE');
+    }
+    async function toggleMaintenanceMode() {
+      const targetMode = !isMaintenance;
+      try {
+        const res = await callBackend('adminToggleMaintenance', { userId: USER.id, username: USER.username, mode: targetMode });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        isMaintenance = !!res.maintenance; updateMaintBadgeUI();
+        logActivity(isMaintenance ? '🛠️ Mode Maintenance diaktifkan.' : '🟢 Sistem kembali ONLINE.');
+        showToast(isMaintenance ? '🛠️ Maintenance ON' : '🟢 Sistem ONLINE');
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
     function setAdminFilter(v) { adminFilter = v; renderAdminPanel(); }
     function renderAdminPanel() {
-      document.getElementById('adminStatItems').textContent = myStocks.length;
-      document.getElementById('adminStatServers').textContent = new Set(myStocks.map(s => `${s.game}|${s.server}`)).size;
+      document.getElementById('adminStatItems').textContent = allStocksAdmin.length;
+      document.getElementById('adminStatServers').textContent = new Set(allStocksAdmin.map(s => `${s.game}|${s.server}`)).size;
       document.getElementById('adminStatPending').textContent = pendingMembers.length;
       document.getElementById('adminStatBanned').textContent = bannedSuppliers.length;
       document.getElementById('admPendingBadge').textContent = pendingMembers.length;
       document.getElementById('admApproveHeaderCount').textContent = `${pendingMembers.length} Menunggu`;
+      updateMaintBadgeUI();
 
-      const pills = [{ k: 'all', l: 'Semua' }, { k: 'critical', l: '🟡/🔴 Hampir Habis' }, ...[...new Set(myStocks.map(s => s.game))].map(g => ({ k: g, l: g }))];
+      const pills = [{ k: 'all', l: 'Semua' }, { k: 'critical', l: '🟡/🔴 Hampir Habis' }, ...[...new Set(allStocksAdmin.map(s => s.game))].map(g => ({ k: g, l: g }))];
       document.getElementById('adminFilterPills').innerHTML = pills.map(p => `<button onclick="setAdminFilter('${p.k.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition ${adminFilter===p.k?'bg-amber-600 text-white border-amber-500':'bg-slate-800/80 text-slate-300 border-slate-700'}">${p.l}</button>`).join('');
 
       const q = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
-      const filtered = myStocks.filter(s => (s.game.toLowerCase().includes(q) || s.server.toLowerCase().includes(q)) && (adminFilter === 'all' || (adminFilter === 'critical' ? !getExpiryBadge(s.jamOffline).label.startsWith('🟢') : s.game === adminFilter)));
+      const filtered = allStocksAdmin.filter(s => (s.game.toLowerCase().includes(q) || s.server.toLowerCase().includes(q) || s.username.toLowerCase().includes(q)) && (adminFilter === 'all' || (adminFilter === 'critical' ? !getExpiryBadge(s.jamOffline).label.startsWith('🟢') : s.game === adminFilter)));
       document.getElementById('adminSummaryContainer').innerHTML = filtered.length
-        ? filtered.map(s => { const exp = getExpiryBadge(s.jamOffline); return `<div class="surface-inset rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-xs text-slate-200 truncate font-medium">${s.game} · ${s.server}</div><span class="inline-block mt-1 text-[9.5px] font-mono px-1.5 py-0.5 rounded border ${exp.cls}">${exp.label}</span></div><span class="text-xs font-mono font-bold text-sky-400">${s.stok.toLocaleString('id-ID')}</span></div>`; }).join('')
+        ? filtered.map(s => { const exp = getExpiryBadge(s.jamOffline); return `<div class="surface-inset rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-xs text-slate-200 truncate font-medium">${s.game} · ${s.server}</div><div class="flex items-center gap-1.5 mt-1"><span class="text-[9.5px] font-mono text-slate-400">@${s.username}</span><span class="text-[9.5px] font-mono px-1.5 py-0.5 rounded border ${exp.cls}">${exp.label}</span></div></div><span class="text-xs font-mono font-bold text-sky-400">${Number(s.stok).toLocaleString('id-ID')}</span></div>`; }).join('')
         : '<div class="surface-inset rounded-xl p-4 text-center text-xs text-slate-400">Tidak ada stok cocok.</div>';
 
       document.getElementById('adminPendingList').innerHTML = pendingMembers.length
-        ? pendingMembers.map(m => `<div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="text-xs font-bold text-white">@${m.username}</div><div class="text-[10.5px] font-mono text-slate-400">ID: ${m.chatId} · ${m.time}</div></div><div class="flex gap-1.5"><button onclick="handlePendingAction(${m.id},true)" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-emerald-600 text-white">✅ Setujui</button><button onclick="handlePendingAction(${m.id},false)" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-red-950/60 text-red-300 border border-red-500/30">❌ Tolak</button></div></div>`).join('')
+        ? pendingMembers.map(m => `<div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="text-xs font-bold text-white">@${m.username}</div><div class="text-[10.5px] font-mono text-slate-400">ID: ${m.chatId} · ${m.time}</div></div><div class="flex gap-1.5"><button onclick="handlePendingAction('${m.chatId}','${m.username}','${m.userId}',true)" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-emerald-600 text-white">✅ Setujui</button><button onclick="handlePendingAction('${m.chatId}','${m.username}','${m.userId}',false)" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-red-950/60 text-red-300 border border-red-500/30">❌ Tolak</button></div></div>`).join('')
         : '<div class="surface-inset rounded-xl p-4 text-center text-xs text-slate-400">🎉 Tidak ada permintaan menunggu.</div>';
 
       document.getElementById('adminBannedList').innerHTML = bannedSuppliers.length
-        ? bannedSuppliers.map((b, i) => `<div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-2 border-red-500/20"><div><div class="text-xs font-bold text-red-300">@${b.username} <span class="text-[10px] font-mono text-slate-400">(${b.duration})</span></div><div class="text-[10.5px] text-slate-400">${b.reason}</div></div><button onclick="unbanSupplier(${i})" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 text-emerald-300 border border-slate-700">🔓 Unban</button></div>`).join('')
+        ? bannedSuppliers.map(b => `<div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-2 border-red-500/20"><div><div class="text-xs font-bold text-red-300">@${b.username} <span class="text-[10px] font-mono text-slate-400">(${b.duration})</span></div><div class="text-[10.5px] text-slate-400">${b.reason}</div></div><button onclick="unbanSupplier('${b.username}')" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 text-emerald-300 border border-slate-700">🔓 Unban</button></div>`).join('')
         : '<div class="surface-inset rounded-xl p-3 text-center text-xs text-slate-400">Tidak ada supplier dibatasi.</div>';
       renderActivityLog();
     }
-    function handlePendingAction(id, ok) {
-      const m = pendingMembers.find(x => x.id === id); if (!m) return;
-      pendingMembers = pendingMembers.filter(x => x.id !== id);
-      logActivity(ok ? `✅ @${m.username} disetujui.` : `❌ @${m.username} ditolak.`);
-      showToast(ok ? `✅ @${m.username} disetujui.` : `❌ @${m.username} ditolak.`); renderAdminPanel();
+    async function handlePendingAction(chatId, uname, uid, approved) {
+      try {
+        const res = await callBackend('adminHandlePending', { userId: USER.id, username: USER.username, targetChatId: chatId, targetUser: uname, targetUserId: uid, approved });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        applyAdminData(res.adminData);
+        logActivity(approved ? `✅ @${uname} disetujui.` : `❌ @${uname} ditolak.`);
+        showToast(approved ? `✅ @${uname} disetujui.` : `❌ @${uname} ditolak.`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function addBanSupplier() {
+    async function addBanSupplier() {
       const u = document.getElementById('banUsernameInput').value.trim().replace('@',''); if (!u) return showToast('⚠️ Isi username.');
-      bannedSuppliers.unshift({ username: u, duration: document.getElementById('banDurationSelect').value, reason: document.getElementById('banReasonInput').value.trim() || 'Pelanggaran', date: new Date().toLocaleDateString('id-ID') });
-      document.getElementById('banUsernameInput').value = ''; document.getElementById('banReasonInput').value = '';
-      logActivity(`⛔ @${u} dibatasi.`); showToast(`⛔ @${u} dibatasi.`); renderAdminPanel();
+      try {
+        const res = await callBackend('adminBanSupplier', { userId: USER.id, username: USER.username, targetUser: u, duration: document.getElementById('banDurationSelect').value, reason: document.getElementById('banReasonInput').value.trim() || 'Pelanggaran' });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        document.getElementById('banUsernameInput').value = ''; document.getElementById('banReasonInput').value = '';
+        applyAdminData(res.adminData); logActivity(`⛔ @${u} dibatasi.`); showToast(`⛔ @${u} dibatasi.`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function unbanSupplier(i) { const b = bannedSuppliers[i]; bannedSuppliers.splice(i,1); logActivity(`🔓 @${b.username} di-unban.`); renderAdminPanel(); }
+    async function unbanSupplier(u) {
+      try {
+        const res = await callBackend('adminUnbanSupplier', { userId: USER.id, username: USER.username, targetUser: u });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        applyAdminData(res.adminData); logActivity(`🔓 @${u} di-unban.`); showToast(`🔓 @${u} di-unban.`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
+    }
     function setBroadcastTemplate(t) { document.getElementById('broadcastInput').value = t === 'Maintenance 15 Menit' ? '🛠️ Sistem akan menjalani pemeliharaan selama ±15 menit.' : t === 'Update Harga' ? '💰 Terdapat pembaruan rate/harga beli beberapa server.' : '🔄 Mohon perbarui stok aktif & jam offline Anda.'; }
-    function sendBroadcast() {
+    async function sendBroadcast() {
       const t = document.getElementById('broadcastInput').value.trim(); if (!t) return showToast('⚠️ Tulis pengumuman dulu.');
-      broadcastLogs.unshift({ time: new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}), text: t });
-      document.getElementById('broadcastInput').value = '';
-      document.getElementById('broadcastHistory').innerHTML = broadcastLogs.slice(0,3).map(b => `<div class="surface-inset rounded-lg p-2 text-[10.5px] text-slate-300"><span class="font-mono text-amber-400">[${b.time}]</span> ${b.text}</div>`).join('');
-      logActivity('📢 Broadcast pengumuman dikirim.'); showToast('🚀 Broadcast terkirim!');
+      try {
+        const res = await callBackend('adminBroadcast', { userId: USER.id, username: USER.username, message: t });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        broadcastLogs.unshift({ time: new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}), text: t });
+        document.getElementById('broadcastInput').value = '';
+        document.getElementById('broadcastHistory').innerHTML = broadcastLogs.slice(0,3).map(b => `<div class="surface-inset rounded-lg p-2 text-[10.5px] text-slate-300"><span class="font-mono text-amber-400">[${b.time}]</span> ${b.text}</div>`).join('');
+        logActivity(`📢 Broadcast dikirim ke ${res.sent} supplier.`); showToast(`🚀 Broadcast terkirim ke ${res.sent} supplier!`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function copyAdminRecap() { copyStockSummary(); }
-    function purgeExpiredStocks() { showToast('✨ Tidak ada stok expired (00:00).'); }
-    function toggleSimRole() {
-      currentUserRole = currentUserRole === 'admin' ? 'supplier' : 'admin';
-      const btn = document.getElementById('btnRoleSwitch'), tab = document.getElementById('tabAdmin'), nav = document.getElementById('mainNav');
-      if (currentUserRole === 'admin') {
-        btn.textContent = '👑 Admin'; btn.className = 'px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[11px] font-semibold text-amber-300 transition';
-        tab.classList.remove('hidden'); nav.className = 'surface-card rounded-xl p-1 grid grid-cols-3 gap-1';
-      } else {
-        btn.textContent = '👤 Supplier'; btn.className = 'px-2.5 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[11px] font-semibold text-sky-300 transition';
-        tab.classList.add('hidden'); nav.className = 'surface-card rounded-xl p-1 grid grid-cols-2 gap-1';
-        if (!document.getElementById('panelAdmin').classList.contains('hidden')) switchTab('input');
-      }
+    function copyAdminRecap() {
+      if (!allStocksAdmin.length) return showToast('⚠️ Belum ada stok.');
+      const txt = allStocksAdmin.map((s, i) => `${i+1}. ${s.game} (${s.region} - ${s.server}) | @${s.username} | ${Number(s.stok).toLocaleString('id-ID')} | Off ${s.jamOffline}`).join('\n');
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('📋 Rekap admin disalin!');
     }
-    function openEditModal(id) {
-      const s = myStocks.find(x => x.id === id); if (!s) return; editingId = id;
+    function openEditModal(rowIndex) {
+      const s = myStocks.find(x => x.rowIndex === rowIndex); if (!s) return; editingRowIndex = rowIndex;
       document.getElementById('editModalTitle').textContent = s.game; document.getElementById('editModalSub').textContent = `${s.region} · ${s.server}`;
       document.getElementById('editStokInput').value = s.stok; document.getElementById('editJamInput').value = s.jamOffline;
       document.getElementById('editCatatanInput').value = s.catatan === '-' ? '' : s.catatan;
@@ -919,65 +859,53 @@
     }
     function closeEditModal() { const m = document.getElementById('editModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function updateEditPreview() { const v = Number(document.getElementById('editStokInput').value); document.getElementById('editStokPreview').textContent = v > 0 ? v.toLocaleString('id-ID') : '0'; }
-    function saveEditStock() {
-      const s = myStocks.find(x => x.id === editingId); if (!s) return;
+    async function saveEditStock() {
       const v = Number(document.getElementById('editStokInput').value); if (!Number.isInteger(v) || v < 1) return showToast('⚠️ Stok tidak valid.');
-      s.stok = v; s.jamOffline = document.getElementById('editJamInput').value || s.jamOffline; s.catatan = document.getElementById('editCatatanInput').value.trim() || '-';
-      closeEditModal(); renderMyStocks(); showToast(`✅ Stok ${s.server} diperbarui.`);
+      const jam = document.getElementById('editJamInput').value || '23:00';
+      const cat = document.getElementById('editCatatanInput').value.trim() || '-';
+      closeEditModal(); showToast('⏳ Menyimpan perubahan...');
+      try {
+        const res = await callBackend('updateStock', { username: USER.username, userId: USER.id, rowIndex: editingRowIndex, stok: v, jamOffline: jam, catatan: cat });
+        if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
+        myStocks = res.myStocks || []; if (res.adminData) applyAdminData(res.adminData);
+        renderMyStocks(); showToast('✅ Data stok diperbarui.');
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function deleteFromEditModal() { const id = editingId; closeEditModal(); deleteOneStock(id); }
+    function deleteFromEditModal() { const r = editingRowIndex; closeEditModal(); deleteOneStock(r); }
     function openResetAllModal() { if (!myStocks.length) return showToast('⚠️ Tidak ada stok.'); const m = document.getElementById('resetAllModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeResetAllModal() { const m = document.getElementById('resetAllModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     async function confirmResetAll() {
-      closeResetAllModal();
-      showToast('⏳ Menghapus semua stok...');
+      closeResetAllModal(); showToast('⏳ Menghapus semua stok...');
       try {
         const res = await callBackend('resetAllStocks', { username: USER.username, userId: USER.id });
         if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));
-        myStocks = [];
-        updateTabBadge();
-        renderMyStocks();
-        showToast(`🗑️ ${res.deleted || 0} stok dihapus.`);
-      } catch (err) {
-        showToast('❌ Gagal terhubung ke server.');
-      }
+        myStocks = []; if (res.adminData) applyAdminData(res.adminData);
+        updateTabBadge(); renderMyStocks(); showToast(`🗑️ ${res.deleted || 0} stok dihapus.`);
+      } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function showToast(text, undo = false) {
+    function showToast(text) {
       document.getElementById('toastText').textContent = text;
-      document.getElementById('toastUndoBtn').classList.toggle('hidden', !undo);
       const t = document.getElementById('toast'); t.classList.remove('hidden');
       clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => { t.classList.add('hidden'); if (undo) { lastDeletedItem = null; lastDeletedIndex = -1; } }, undo ? 5000 : 2800);
+      window._tTimer = setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
     window.onload = async function () {
-      const userEl = document.getElementById('headerUsername');
-      if (userEl) userEl.textContent = '@' + USER.username;
+      document.getElementById('headerUsername').textContent = '@' + USER.username;
       renderStepper();
-
       try {
         const res = await callBackend('getInitialData', { username: USER.username, userId: USER.id });
-        if (!res || !res.ok) {
-          return showToast('❌ ' + (res && res.error ? res.error : 'Gagal memuat data.'));
-        }
+        if (!res || !res.ok) return showToast('❌ ' + (res && res.error ? res.error : 'Gagal memuat data.'));
         MASTER_GAMES = convertMasterRows(res.master);
         myStocks = res.myStocks || [];
-        currentUserRole = res.isAdmin ? 'admin' : 'supplier';
+        isAdminUser = !!res.isAdmin;
         isMaintenance = !!res.maintenance;
-
-        if (!res.isAdmin) {
-          document.getElementById('tabAdmin').classList.add('hidden');
-          document.getElementById('btnRoleSwitch').classList.add('hidden');
-          document.getElementById('mainNav').className = 'surface-card rounded-xl p-1 grid grid-cols-2 gap-1';
-        } else if (res.adminData) {
-          allStocksAdmin = res.adminData.allStocks || [];
-          pendingMembers = res.adminData.pending || [];
-          bannedSuppliers = res.adminData.banned || [];
+        if (isAdminUser) {
+          document.getElementById('tabAdmin').classList.remove('hidden');
+          document.getElementById('mainNav').className = 'surface-card rounded-xl p-1 grid grid-cols-3 gap-1';
+          if (res.adminData) applyAdminData(res.adminData);
         }
-
-        updateTabBadge();
-        renderGames();
-        renderMyStocks();
+        updateTabBadge(); renderGames(); renderMyStocks();
       } catch (err) {
         showToast('❌ Gagal terhubung ke backend.');
       }
