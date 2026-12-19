@@ -896,7 +896,21 @@
       renderStepper();
       try {
         const res = await callBackend('getInitialData', { username: USER.username, userId: USER.id });
-        if (!res || !res.ok) return showToast('❌ ' + (res && res.error ? res.error : 'Gagal memuat data.'));
+        if (!res || !res.ok) {
+          if (res && res.banned) {
+            document.body.innerHTML = `
+              <div class="min-h-screen flex items-center justify-center p-5 bg-[#080c14] text-slate-200">
+                <div class="max-w-sm w-full surface-card rounded-2xl p-6 text-center space-y-3 border border-red-500/40">
+                  <div class="text-4xl">⛔</div>
+                  <h1 class="text-base font-bold text-red-300">AKSES DIBATASI</h1>
+                  <p class="text-xs text-slate-300 leading-relaxed">${res.error || 'Akun Anda sedang dibatasi oleh Admin.'}</p>
+                  <p class="text-[11px] text-slate-500">Silakan hubungi Admin SR GAME STATION jika Anda merasa ini adalah kekeliruan.</p>
+                </div>
+              </div>`;
+            return;
+          }
+          return showToast('❌ ' + (res && res.error ? res.error : 'Gagal memuat data.'));
+        }
         MASTER_GAMES = convertMasterRows(res.master);
         myStocks = res.myStocks || [];
         isAdminUser = !!res.isAdmin;
