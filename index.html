@@ -494,10 +494,11 @@
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
+    const urlParams = new URLSearchParams(window.location.search);
     const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
     const USER = {
-      username: tgUser.username || tgUser.first_name || 'user',
-      id: String(tgUser.id || '0')
+      username: tgUser.username || tgUser.first_name || urlParams.get('uname') || 'user',
+      id: String(tgUser.id || urlParams.get('uid') || '0')
     };
 
     async function callBackend(apiAction, payload = {}) {
