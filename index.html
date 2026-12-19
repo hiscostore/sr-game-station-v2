@@ -715,8 +715,9 @@
     }
     function getExpiryBadge(jam) {
       const now = new Date(), [h, m] = (jam || '23:59').split(':').map(Number);
-      const t = new Date(now); t.setHours(h || 0, m || 0, 0, 0); if (t < now) t.setDate(t.getDate() + 1);
+      const t = new Date(now); t.setHours(h || 0, m || 0, 0, 0);
       const d = Math.round((t - now) / 60000);
+      if (d <= 0) return { label: '🔴 Expired', cls: 'bg-red-500/20 text-red-300 border-red-500/40' };
       if (d <= 15) return { label: `🔴 ${d} mnt`, cls: 'bg-red-500/15 text-red-300 border-red-500/30' };
       if (d <= 60) return { label: `🟡 ${d} mnt`, cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' };
       return { label: `🟢 ${Math.floor(d/60)}j ${d%60}m`, cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' };
