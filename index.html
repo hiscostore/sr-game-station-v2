@@ -713,10 +713,23 @@
       document.getElementById('inputJam').value = lastInputMeta.jamOffline;
       document.getElementById('inputCatatan').value = lastInputMeta.catatan === '-' ? '' : lastInputMeta.catatan;
     }
-    function getExpiryBadge(jam) {
-      const now = new Date(), [h, m] = (jam || '23:59').split(':').map(Number);
-      const t = new Date(now); t.setHours(h || 0, m || 0, 0, 0);
-      const d = Math.round((t - now) / 60000);
+    function getExpiryBadge(jam, tanggal, jamInput) {
+      const now = new Date();
+      const [offH, offM] = String(jam || '23:59').replace('.', ':').split(':').map(Number);
+      let expiry;
+
+      if (tanggal && String(tanggal).includes('/')) {
+        const [day, mon, yr] = String(tanggal).split('/').map(Number);
+        const [inH, inM] = String(jamInput || '00:00').replace('.', ':').split(':').map(n => parseInt(n, 10) || 0);
+        const inputTime = new Date(yr, mon - 1, day, inH, inM, 0, 0);
+        expiry = new Date(yr, mon - 1, day, offH || 0, offM || 0, 0, 0);
+        if (expiry <= inputTime) expiry.setDate(expiry.getDate() + 1);
+      } else {
+        expiry = new Date(now);
+        expiry.setHours(offH || 0, offM || 0, 0, 0);
+      }
+
+      const d = Math.round((expiry - now) / 60000);
       if (d <= 0) return { label: '🔴 Expired', cls: 'bg-red-500/20 text-red-300 border-red-500/40' };
       if (d <= 15) return { label: `🔴 ${d} mnt`, cls: 'bg-red-500/15 text-red-300 border-red-500/30' };
       if (d <= 60) return { label: `🟡 ${d} mnt`, cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' };
