@@ -294,9 +294,9 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label for="inputCatatan" class="text-xs font-semibold text-slate-200">📝 Catatan Metode (Opsional)</label>
-              <span id="charCounter" class="text-[11px] font-mono text-slate-400">0/20</span>
+              <span id="charCounter" class="text-[11px] font-mono text-slate-400">0/50</span>
             </div>
-            <input id="inputCatatan" type="text" maxlength="20" placeholder="Contoh: Trade / Mail" oninput="updateCharCounter('inputCatatan', 'charCounter')" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
+            <input id="inputCatatan" type="text" maxlength="50" placeholder="Contoh: Trade / Mail" oninput="updateCharCounter('inputCatatan', 'charCounter')" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="setNoteTag('inputCatatan', 'charCounter', 'Auction House')" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-slate-300 transition">Auction House</button>
               <button type="button" onclick="setNoteTag('inputCatatan', 'charCounter', 'Guild Bank')" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-slate-300 transition">Guild Bank</button>
@@ -458,9 +458,9 @@
         <div>
           <div class="flex justify-between mb-1">
             <label for="editCatatanInput" class="text-xs font-semibold text-slate-200">📝 Catatan Metode</label>
-            <span id="editCharCounter" class="text-[11px] font-mono text-slate-400">0/20</span>
+            <span id="editCharCounter" class="text-[11px] font-mono text-slate-400">0/50</span>
           </div>
-          <input id="editCatatanInput" type="text" maxlength="20" oninput="updateCharCounter('editCatatanInput','editCharCounter')" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+          <input id="editCatatanInput" type="text" maxlength="50" oninput="updateCharCounter('editCatatanInput','editCharCounter')" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
         </div>
       </div>
       <div class="space-y-2 pt-1">
@@ -474,8 +474,8 @@
   </div>
 
   <!-- MODAL: KONFIRMASI HAPUS SEMUA -->
-  <div id="resetAllModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl p-5 space-y-4 animate-sheet border-t border-red-500/30 sm:border">
+  <div id="resetAllModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card w-full max-w-sm rounded-2xl p-5 space-y-4 animate-sheet border border-red-500/30">
       <div>
         <h3 class="text-base font-bold text-white">⚠️ Konfirmasi Hapus Semua Stok</h3>
         <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Seluruh data stok aktif Anda akan dihapus dari sistem. Tindakan ini tidak dapat dibatalkan.</p>
@@ -678,7 +678,7 @@
       updateStokPreview(); updateCharCounter('inputCatatan', 'charCounter'); goStep(4);
     }
     function updateStokPreview() { const v = Number(document.getElementById('inputStok').value); document.getElementById('stokLivePreview').textContent = v > 0 ? `Format: ${v.toLocaleString('id-ID')}` : 'Format: 0'; }
-    function updateCharCounter(i, c) { document.getElementById(c).textContent = `${document.getElementById(i).value.length}/20`; }
+    function updateCharCounter(i, c) { document.getElementById(c).textContent = `${document.getElementById(i).value.length}/50`; }
     function applyRelativeTime(id, hrs) { const d = new Date(); d.setHours(d.getHours() + hrs); document.getElementById(id).value = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
     function setJamPreset(id, v) { document.getElementById(id).value = v; }
     function setNoteTag(i, c, t) { document.getElementById(i).value = t; updateCharCounter(i, c); }
