@@ -72,8 +72,25 @@
 <body class="py-5 px-3.5 sm:px-5 pb-28 antialiased">
   <div class="max-w-lg mx-auto space-y-4">
 
+    <!-- ================= SPLASH / LOADING SCREEN ================= -->
+    <div id="splashScreen" class="fixed inset-0 z-[70] flex items-center justify-center p-6 bg-[#080c14]/95 backdrop-blur-md">
+      <div class="text-center space-y-5 animate-view max-w-xs w-full">
+        <img src="https://i.imgur.com/uhG1tjh.png" alt="SR Game Station" class="w-20 h-20 mx-auto rounded-2xl object-cover animate-pulse" />
+        <div class="space-y-1">
+          <h1 class="text-xl font-extrabold tracking-wider text-white">SR GAME STATION</h1>
+          <p class="text-xs text-sky-400 font-mono">INFO STOK SUPPLIER V2</p>
+        </div>
+        <div class="space-y-2 pt-1">
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="splashProgress" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+          <p id="splashStatus" class="text-[11px] text-slate-400 font-mono">Memuat sistem...</p>
+        </div>
+      </div>
+    </div>
+
     <!-- ================= ONBOARDING / WELCOME SCREEN ================= -->
-    <div id="onboardingScreen" class="space-y-4 animate-view">
+    <div id="onboardingScreen" class="hidden space-y-4 animate-view">
       <header class="surface-card rounded-2xl p-6 text-center ring-1 ring-sky-500/20">
         <img src="https://i.imgur.com/uhG1tjh.png" alt="SR Game Station" class="w-14 h-14 mx-auto rounded-2xl object-cover mb-3.5" />
         <h1 class="text-lg font-extrabold tracking-wide text-white">SR GAME STATION</h1>
@@ -81,8 +98,8 @@
       </header>
 
       <div class="surface-card rounded-xl p-1 grid grid-cols-2 gap-1">
-        <button id="onboardTabRules" onclick="switchOnboardTab('rules')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm">📜 KETENTUAN SUPPLIER</button>
-        <button id="onboardTabGuide" onclick="switchOnboardTab('guide')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">📖 PANDUAN PENGGUNAAN</button>
+        <button id="onboardTabRules" type="button" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm cursor-default">1. 📜 KETENTUAN</button>
+        <button id="onboardTabGuide" type="button" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-500 cursor-default">2. 📖 PANDUAN</button>
       </div>
 
       <section id="onboardRulesPanel" class="surface-card rounded-2xl p-4 sm:p-5 space-y-3 animate-view">
@@ -166,14 +183,29 @@
         </div>
       </section>
 
-      <div class="surface-card rounded-2xl p-4 space-y-3.5">
+      <!-- Tombol Langkah 1: Ketentuan Supplier -->
+      <div id="onboardActionRules" class="surface-card rounded-2xl p-4 space-y-3.5">
         <label class="flex items-start gap-3 cursor-pointer select-none">
           <input id="agreeCheckbox" type="checkbox" onchange="toggleAgreeCTA()" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-900 accent-sky-500 cursor-pointer shrink-0" />
-          <span class="text-xs text-slate-300 leading-relaxed">Saya telah membaca dan menyetujui seluruh ketentuan yang berlaku.</span>
+          <span class="text-xs text-slate-300 leading-relaxed">Saya telah membaca dan menyetujui seluruh <b>Ketentuan Supplier</b> yang berlaku.</span>
         </label>
-        <button id="btnEnterApp" onclick="enterMainApp()" disabled class="w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed">
-          🚀 Setuju dan Lanjutkan
+        <button id="btnToGuide" onclick="goToGuideStep()" disabled class="w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed">
+          ✅ Setuju &amp; Lanjut ke Panduan
         </button>
+      </div>
+
+      <!-- Tombol Langkah 2: Panduan Penggunaan -->
+      <div id="onboardActionGuide" class="hidden surface-card rounded-2xl p-4 space-y-3.5">
+        <label class="flex items-start gap-3 cursor-pointer select-none">
+          <input id="agreeGuideCheckbox" type="checkbox" onchange="toggleGuideCTA()" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-900 accent-emerald-500 cursor-pointer shrink-0" />
+          <span class="text-xs text-slate-300 leading-relaxed">Saya telah membaca dan memahami seluruh <b>Panduan Penggunaan</b> di atas.</span>
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="switchOnboardTab('rules')" class="py-3 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">↩️ Kembali</button>
+          <button id="btnEnterApp" onclick="enterMainApp()" disabled class="col-span-2 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed">
+            🚀 Setuju dan Lanjutkan
+          </button>
+        </div>
       </div>
     </div>
 
@@ -578,25 +610,53 @@
     }
     function toggleAgreeCTA() {
       const ok = document.getElementById('agreeCheckbox').checked;
-      const b = document.getElementById('btnEnterApp');
+      const b = document.getElementById('btnToGuide');
       b.disabled = !ok;
       b.className = ok ? 'w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-sky-600 hover:bg-sky-500 text-white shadow-sm cursor-pointer active:scale-[0.99]' : 'w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed';
+    }
+    function toggleGuideCTA() {
+      const ok = document.getElementById('agreeGuideCheckbox').checked;
+      const b = document.getElementById('btnEnterApp');
+      b.disabled = !ok;
+      b.className = ok ? 'col-span-2 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer active:scale-[0.99]' : 'col-span-2 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed';
+    }
+    function goToGuideStep() {
+      if (!document.getElementById('agreeCheckbox').checked) return;
+      switchOnboardTab('guide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function switchOnboardTab(tab) {
       const r = tab === 'rules';
       document.getElementById('onboardRulesPanel').classList.toggle('hidden', !r);
       document.getElementById('onboardGuidePanel').classList.toggle('hidden', r);
-      document.getElementById('onboardTabRules').className = r ? 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm' : 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200';
-      document.getElementById('onboardTabGuide').className = !r ? 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm' : 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200';
+      document.getElementById('onboardActionRules').classList.toggle('hidden', !r);
+      document.getElementById('onboardActionGuide').classList.toggle('hidden', r);
+      document.getElementById('onboardTabRules').className = r ? 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm cursor-default' : 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-default';
+      document.getElementById('onboardTabGuide').className = !r ? 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm cursor-default' : 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-500 cursor-default';
     }
     function enterMainApp() {
-      if (!document.getElementById('agreeCheckbox').checked) return;
+      if (!document.getElementById('agreeCheckbox').checked || !document.getElementById('agreeGuideCheckbox').checked) return;
       document.getElementById('onboardingScreen').classList.add('hidden');
       document.getElementById('mainAppContainer').classList.remove('hidden');
     }
     function openOnboardingScreen() {
       document.getElementById('mainAppContainer').classList.add('hidden');
+      switchOnboardTab('rules');
       document.getElementById('onboardingScreen').classList.remove('hidden');
+    }
+    function runSplashSequence() {
+      const bar = document.getElementById('splashProgress');
+      const status = document.getElementById('splashStatus');
+      const splash = document.getElementById('splashScreen');
+      const onboard = document.getElementById('onboardingScreen');
+      if (!splash || !bar) return;
+      setTimeout(() => { bar.style.width = '45%'; status.textContent = 'Menyiapkan data...'; }, 350);
+      setTimeout(() => { bar.style.width = '80%'; status.textContent = 'Menghubungkan ke server...'; }, 850);
+      setTimeout(() => { bar.style.width = '100%'; status.textContent = 'Siap digunakan!'; }, 1350);
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        onboard.classList.remove('hidden');
+      }, 1750);
     }
     function updateTabBadge() { document.getElementById('tabCountBadge').textContent = myStocks.length; }
     function switchTab(tab) {
@@ -911,6 +971,7 @@
     }
 
     window.onload = async function () {
+      runSplashSequence();
       document.getElementById('headerUsername').textContent = '@' + USER.username;
       renderStepper();
       try {
