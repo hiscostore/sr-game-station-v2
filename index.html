@@ -200,10 +200,12 @@
           <input id="agreeGuideCheckbox" type="checkbox" onchange="toggleGuideCTA()" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-900 accent-emerald-500 cursor-pointer shrink-0" />
           <span class="text-xs text-slate-300 leading-relaxed">Saya telah membaca dan memahami seluruh <b>Panduan Penggunaan</b> di atas.</span>
         </label>
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="switchOnboardTab('rules')" class="py-3 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">↩️ Kembali</button>
-          <button id="btnEnterApp" onclick="enterMainApp()" disabled class="col-span-2 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed">
+        <div class="space-y-2.5">
+          <button id="btnEnterApp" onclick="enterMainApp()" disabled class="w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed">
             🚀 Setuju dan Lanjutkan
+          </button>
+          <button type="button" onclick="switchOnboardTab('rules')" class="w-full py-1 text-center text-xs font-medium text-slate-400 hover:text-sky-400 transition">
+            ↩️ Kembali ke Ketentuan
           </button>
         </div>
       </div>
@@ -655,7 +657,7 @@
       const ok = document.getElementById('agreeGuideCheckbox').checked;
       const b = document.getElementById('btnEnterApp');
       b.disabled = !ok;
-      b.className = ok ? 'col-span-2 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer active:scale-[0.99]' : 'col-span-2 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed';
+      b.className = ok ? 'w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer active:scale-[0.99]' : 'w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed';
     }
     function goToGuideStep() {
       if (!document.getElementById('agreeCheckbox').checked) return;
