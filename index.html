@@ -350,7 +350,7 @@
           <input id="searchMyStock" type="text" placeholder="🔍 Cari di daftar stok aktif Anda..." oninput="renderMyStocks()" class="w-full surface-inset rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
           <div class="grid grid-cols-3 gap-2">
             <button onclick="copyStockSummary()" class="py-2 px-2 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">📋 Salin Rekap</button>
-            <button onclick="extendAllByOneHour()" class="py-2 px-2 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">⏱️ +1 Jam All</button>
+            <button onclick="openSetAllTimeModal()" class="py-2 px-2 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">⏰ Atur Jam All</button>
             <button onclick="openResetAllModal()" class="py-2 px-2 rounded-lg text-[11px] font-semibold bg-red-950/35 hover:bg-red-900/40 text-red-300 border border-red-500/30 transition">🗑️ Hapus All</button>
           </div>
         </div>
@@ -460,8 +460,8 @@
   </div>
 
   <!-- MODAL: UBAH DATA STOK -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 animate-sheet border-t border-slate-700 sm:border">
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card w-full max-w-md rounded-2xl p-5 space-y-4 animate-sheet border border-slate-700">
       <div class="flex items-start justify-between">
         <div>
           <span class="text-[10.5px] uppercase tracking-wider font-semibold text-sky-400">✏️ Ubah Data Stok</span>
@@ -501,6 +501,43 @@
           <button onclick="closeEditModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">↩️ Batal</button>
           <button onclick="deleteFromEditModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-red-950/40 hover:bg-red-900/50 text-red-300 border border-red-500/30 transition">🗑️ Hapus Item</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ATUR JAM OFFLINE SEMUA STOK -->
+  <div id="setAllTimeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card w-full max-w-sm rounded-2xl p-5 space-y-4 animate-sheet border border-sky-500/30">
+      <div>
+        <h3 class="text-base font-bold text-white">⏰ Atur Jam Offline Semua Stok</h3>
+        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Seluruh stok aktif Anda akan diubah ke batas jam offline ini.</p>
+      </div>
+      <div class="space-y-2">
+        <input id="allTimeInput" type="time" value="23:59" class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-500" />
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="applyRelativeTime('allTimeInput', 1)" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-800 text-slate-200 hover:bg-slate-700">⏱️ +1 Jam</button>
+          <button type="button" onclick="applyRelativeTime('allTimeInput', 3)" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-800 text-slate-200 hover:bg-slate-700">⏱️ +3 Jam</button>
+          <button type="button" onclick="setJamPreset('allTimeInput','23:59')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 text-slate-200 hover:bg-slate-700">🌙 23:59</button>
+        </div>
+      </div>
+      <p class="text-[11px] text-amber-300/90">Apakah Anda yakin ingin mengubah jam semua stok?</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeSetAllTimeModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">❌ Tidak</button>
+        <button onclick="confirmSetAllTime()" class="py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">✅ Ya, Ubah Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI HAPUS 1 ITEM -->
+  <div id="deleteOneModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="surface-card w-full max-w-sm rounded-2xl p-5 space-y-4 animate-sheet border border-red-500/30">
+      <div>
+        <h3 class="text-base font-bold text-white">⚠️ Konfirmasi Hapus Stok</h3>
+        <p id="deleteOneModalText" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Yakin ingin menghapus stok ini?</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeDeleteOneModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">↩️ Batal</button>
+        <button onclick="confirmDeleteOneStock()" class="py-2.5 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition">🗑️ Ya, Hapus</button>
       </div>
     </div>
   </div>
@@ -802,7 +839,7 @@
       if (!list.length) { c.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-xs text-slate-400">${myStocks.length ? '🔍 Tidak ada stok yang cocok.' : '📦 Anda belum memiliki stok aktif.'}</div>`; return; }
       c.innerHTML = list.map((s, i) => {
         const exp = getExpiryBadge(s.jamOffline, s.tanggal, s.jamInput);
-        return `<div class="surface-card rounded-2xl p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs sm:text-sm font-bold text-white truncate">🔹 ${i+1}. ${s.game}</div><div class="text-[11px] font-mono text-slate-400 mt-0.5">🌐 ${s.region} · 🖥️ ${s.server}</div></div><span class="shrink-0 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${exp.cls}">${exp.label}</span></div><div class="surface-inset rounded-xl px-3 py-2 grid grid-cols-3 gap-2 text-[11px]"><div><div class="text-slate-500 text-[10px]">Stok</div><div class="font-mono font-bold text-sky-400">${Number(s.stok).toLocaleString('id-ID')}</div></div><div><div class="text-slate-500 text-[10px]">Offline</div><div class="font-mono font-semibold text-white">${s.jamOffline} WIB</div></div><div><div class="text-slate-500 text-[10px]">Catatan</div><div class="font-medium text-slate-200 truncate">${s.catatan}</div></div></div><div class="grid grid-cols-3 gap-2"><button onclick="extendOneHour(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">⏱️ +1 Jam</button><button onclick="openEditModal(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/30 transition">✏️ Ubah</button><button onclick="deleteOneStock(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-red-950/35 hover:bg-red-900/45 text-red-300 border border-red-500/30 transition">🗑️ Hapus</button></div></div>`;
+        return `<div class="surface-card rounded-2xl p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs sm:text-sm font-bold text-white truncate">🔹 ${i+1}. ${s.game}</div><div class="text-[11px] font-mono text-slate-400 mt-0.5">🌐 ${s.region} · 🖥️ ${s.server}</div></div><span class="shrink-0 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${exp.cls}">${exp.label}</span></div><div class="surface-inset rounded-xl px-3 py-2 grid grid-cols-3 gap-2 text-[11px]"><div><div class="text-slate-500 text-[10px]">Stok</div><div class="font-mono font-bold text-sky-400">${Number(s.stok).toLocaleString('id-ID')}</div></div><div><div class="text-slate-500 text-[10px]">Offline</div><div class="font-mono font-semibold text-white">${s.jamOffline} WIB</div></div><div><div class="text-slate-500 text-[10px]">Catatan</div><div class="font-medium text-slate-200 truncate">${s.catatan}</div></div></div><div class="grid grid-cols-2 gap-2"><button onclick="openEditModal(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/30 transition">✏️ Ubah</button><button onclick="openDeleteOneModal(${s.rowIndex})" class="py-2 rounded-lg text-[11px] font-semibold bg-red-950/35 hover:bg-red-900/45 text-red-300 border border-red-500/30 transition">🗑️ Hapus</button></div></div>`;
       }).join('');
     }
     function copyStockSummary() {
@@ -951,7 +988,7 @@
         renderMyStocks(); showToast('✅ Data stok diperbarui.');
       } catch (err) { showToast('❌ Gagal terhubung ke server.'); }
     }
-    function deleteFromEditModal() { const r = editingRowIndex; closeEditModal(); deleteOneStock(r); }
+    let deletingRowIndex = null;     function openSetAllTimeModal() {       if (!myStocks.length) return showToast('⚠️ Belum ada stok.');       const m = document.getElementById('setAllTimeModal');       m.classList.remove('hidden'); m.classList.add('flex');     }     function closeSetAllTimeModal() {       const m = document.getElementById('setAllTimeModal');       m.classList.add('hidden'); m.classList.remove('flex');     }     async function confirmSetAllTime() {       const newJam = document.getElementById('allTimeInput').value || '23:59';       closeSetAllTimeModal();       showToast('⏳ Mengubah jam semua stok...');       try {         const res = await callBackend('extendAllStocks', { username: USER.username, userId: USER.id, jamOffline: newJam });         if (!res || !res.ok) return showToast('❌ ' + (res?.error || 'Gagal.'));         myStocks = res.myStocks || []; if (res.adminData) applyAdminData(res.adminData);         renderMyStocks(); showToast(`⏰ ${res.updated || myStocks.length} stok diubah ke ${newJam} WIB.`);       } catch (err) { showToast('❌ Gagal terhubung ke server.'); }     }     function openDeleteOneModal(rowIndex) {       const s = myStocks.find(x => x.rowIndex === rowIndex); if (!s) return;       deletingRowIndex = rowIndex;       document.getElementById('deleteOneModalText').innerHTML = `Yakin ingin menghapus stok <b>${s.game}</b> (${s.server})? Tindakan ini tidak dapat dibatalkan.`;       const m = document.getElementById('deleteOneModal');       m.classList.remove('hidden'); m.classList.add('flex');     }     function closeDeleteOneModal() {       const m = document.getElementById('deleteOneModal');       m.classList.add('hidden'); m.classList.remove('flex');       deletingRowIndex = null;     }     function confirmDeleteOneStock() {       const r = deletingRowIndex;       closeDeleteOneModal();       if (r !== null) deleteOneStock(r);     }     function deleteFromEditModal() { const r = editingRowIndex; closeEditModal(); openDeleteOneModal(r); }
     function openResetAllModal() { if (!myStocks.length) return showToast('⚠️ Tidak ada stok.'); const m = document.getElementById('resetAllModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeResetAllModal() { const m = document.getElementById('resetAllModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     async function confirmResetAll() {
