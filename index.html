@@ -686,16 +686,9 @@
     function runSplashSequence() {
       const bar = document.getElementById('splashProgress');
       const status = document.getElementById('splashStatus');
-      const splash = document.getElementById('splashScreen');
-      const onboard = document.getElementById('onboardingScreen');
-      if (!splash || !bar) return;
-      setTimeout(() => { bar.style.width = '45%'; status.textContent = 'Menyiapkan data...'; }, 350);
-      setTimeout(() => { bar.style.width = '80%'; status.textContent = 'Menghubungkan ke server...'; }, 850);
-      setTimeout(() => { bar.style.width = '100%'; status.textContent = 'Siap digunakan!'; }, 1350);
-      setTimeout(() => {
-        splash.classList.add('hidden');
-        onboard.classList.remove('hidden');
-      }, 1750);
+      if (!bar || !status) return;
+      setTimeout(() => { bar.style.width = '45%'; status.textContent = 'Memverifikasi akses akun...'; }, 300);
+      setTimeout(() => { bar.style.width = '80%'; status.textContent = 'Menghubungkan ke server...'; }, 800);
     }
     function updateTabBadge() { document.getElementById('tabCountBadge').textContent = myStocks.length; }
     function switchTab(tab) {
@@ -1016,19 +1009,17 @@
       try {
         const res = await callBackend('getInitialData', { username: USER.username, userId: USER.id });
         if (!res || !res.ok) {
-          if (res && res.banned) {
-            document.body.innerHTML = `
-              <div class="min-h-screen flex items-center justify-center p-5 bg-[#080c14] text-slate-200">
-                <div class="max-w-sm w-full surface-card rounded-2xl p-6 text-center space-y-3 border border-red-500/40">
-                  <div class="text-4xl">⛔</div>
-                  <h1 class="text-base font-bold text-red-300">AKSES DIBATASI</h1>
-                  <p class="text-xs text-slate-300 leading-relaxed">${res.error || 'Akun Anda sedang dibatasi oleh Admin.'}</p>
-                  <p class="text-[11px] text-slate-500">Silakan hubungi Admin SR GAME STATION jika Anda merasa ini adalah kekeliruan.</p>
-                </div>
-              </div>`;
-            return;
-          }
-          return showToast('❌ ' + (res && res.error ? res.error : 'Gagal memuat data.'));
+          const isBanned = !!(res && res.banned);
+          document.body.innerHTML = `
+            <div class="min-h-screen flex items-center justify-center p-5 bg-[#080c14] text-slate-200">
+              <div class="max-w-sm w-full surface-card rounded-2xl p-6 text-center space-y-3 border ${isBanned ? 'border-red-500/40' : 'border-amber-500/40'}">
+                <div class="text-4xl">${isBanned ? '⛔' : '🔒'}</div>
+                <h1 class="text-base font-bold ${isBanned ? 'text-red-300' : 'text-amber-300'}">${isBanned ? 'AKSES DIBATASI' : 'AKSES BELUM DIIZINKAN'}</h1>
+                <p class="text-xs text-slate-300 leading-relaxed">${res && res.error ? res.error : 'Akun Anda belum memiliki akses.'}</p>
+                <p class="text-[11px] text-slate-500">${isBanned ? 'Silakan hubungi Admin SR GAME STATION jika Anda merasa ini adalah kekeliruan.' : 'Silakan ketik /start di chat bot untuk meminta persetujuan Admin.'}</p>
+              </div>
+            </div>`;
+          return;
         }
         MASTER_GAMES = convertMasterRows(res.master);
         myStocks = res.myStocks || [];
@@ -1040,8 +1031,25 @@
           if (res.adminData) applyAdminData(res.adminData);
         }
         updateTabBadge(); renderGames(); renderMyStocks();
+
+        // Akses valid -> baru tutup splash & tampilkan onboarding
+        const bar = document.getElementById('splashProgress');
+        const status = document.getElementById('splashStatus');
+        if (bar) bar.style.width = '100%';
+        if (status) status.textContent = 'Siap digunakan!';
+        setTimeout(() => {
+          document.getElementById('splashScreen').classList.add('hidden');
+          document.getElementById('onboardingScreen').classList.remove('hidden');
+        }, 300);
       } catch (err) {
-        showToast('❌ Gagal terhubung ke backend.');
+        document.body.innerHTML = `
+          <div class="min-h-screen flex items-center justify-center p-5 bg-[#080c14] text-slate-200">
+            <div class="max-w-sm w-full surface-card rounded-2xl p-6 text-center space-y-3 border border-red-500/40">
+              <div class="text-4xl">⚠️</div>
+              <h1 class="text-base font-bold text-red-300">KONEKSI GAGAL</h1>
+              <p class="text-xs text-slate-300 leading-relaxed">Tidak dapat memverifikasi akses akun ke server. Silakan tutup dan buka ulang aplikasi.</p>
+            </div>
+          </div>`;
       }
     };
   </script>
