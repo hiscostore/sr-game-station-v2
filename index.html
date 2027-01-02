@@ -696,13 +696,12 @@
     }
     function enterMainApp() {
       if (!document.getElementById('agreeCheckbox').checked || !document.getElementById('agreeGuideCheckbox').checked) return;
+      try {
+        localStorage.setItem('sr_entered', '1');
+        localStorage.setItem('sr_last_tab', 'input');
+      } catch (e) {}
       document.getElementById('onboardingScreen').classList.add('hidden');
       document.getElementById('mainAppContainer').classList.remove('hidden');
-    }
-    function openOnboardingScreen() {
-      document.getElementById('mainAppContainer').classList.add('hidden');
-      switchOnboardTab('rules');
-      document.getElementById('onboardingScreen').classList.remove('hidden');
     }
     function runSplashSequence() {
       const bar = document.getElementById('splashProgress');
@@ -713,7 +712,7 @@
     }
     function updateTabBadge() { document.getElementById('tabCountBadge').textContent = myStocks.length; }
     function switchTab(tab) {
-      try { sessionStorage.setItem('sr_last_tab', tab); } catch (e) {}
+      try { localStorage.setItem('sr_last_tab', tab); } catch (e) {}
       document.getElementById('panelInput').classList.toggle('hidden', tab !== 'input');
       document.getElementById('panelList').classList.toggle('hidden', tab !== 'list');
       document.getElementById('panelAdmin').classList.toggle('hidden', tab !== 'admin');
@@ -1115,8 +1114,14 @@
         if (status) status.textContent = 'Siap digunakan!';
         setTimeout(() => {
           document.getElementById('splashScreen').classList.add('hidden');
-          const lastTab = sessionStorage.getItem('sr_last_tab');
-          if (lastTab && (lastTab === 'input' || lastTab === 'list' || (lastTab === 'admin' && isAdminUser))) {
+          let lastTab = null;
+          let entered = null;
+          try {
+            lastTab = localStorage.getItem('sr_last_tab');
+            entered = localStorage.getItem('sr_entered');
+          } catch (e) {}
+
+          if (entered === '1' && lastTab && (lastTab === 'input' || lastTab === 'list' || (lastTab === 'admin' && isAdminUser))) {
             document.getElementById('onboardingScreen').classList.add('hidden');
             document.getElementById('mainAppContainer').classList.remove('hidden');
             switchTab(lastTab);
