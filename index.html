@@ -231,7 +231,13 @@
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">             <button id="btnRefreshApp" onclick="refreshCurrentView()" title="Refresh data halaman ini" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-sky-300 transition flex items-center gap-1">               <span id="refreshIcon" class="inline-block">🔄</span>               <span>Refresh</span>             </button>             <button onclick="openOnboardingScreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">ℹ️ PANDUAN</button>           </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btnRefreshApp" onclick="refreshCurrentView()" title="Refresh data halaman ini" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-sky-300 transition flex items-center gap-1">
+              <span id="refreshIcon" class="inline-block">🔄</span>
+              <span>Refresh</span>
+            </button>
+            <button type="button" onclick="openOnboardingScreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition cursor-pointer">ℹ️ PANDUAN</button>
+          </div>
         </div>
       </header>
 
@@ -703,6 +709,15 @@
       document.getElementById('onboardingScreen').classList.add('hidden');
       document.getElementById('mainAppContainer').classList.remove('hidden');
     }
+    function openOnboardingScreen() {
+      const main = document.getElementById('mainAppContainer');
+      const onboard = document.getElementById('onboardingScreen');
+      if (main) main.classList.add('hidden');
+      if (typeof switchOnboardTab === 'function') switchOnboardTab('rules');
+      if (onboard) onboard.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function runSplashSequence() {
       const bar = document.getElementById('splashProgress');
       const status = document.getElementById('splashStatus');
