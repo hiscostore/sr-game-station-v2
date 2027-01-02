@@ -713,6 +713,7 @@
     }
     function updateTabBadge() { document.getElementById('tabCountBadge').textContent = myStocks.length; }
     function switchTab(tab) {
+      try { sessionStorage.setItem('sr_last_tab', tab); } catch (e) {}
       document.getElementById('panelInput').classList.toggle('hidden', tab !== 'input');
       document.getElementById('panelList').classList.toggle('hidden', tab !== 'list');
       document.getElementById('panelAdmin').classList.toggle('hidden', tab !== 'admin');
@@ -1114,7 +1115,14 @@
         if (status) status.textContent = 'Siap digunakan!';
         setTimeout(() => {
           document.getElementById('splashScreen').classList.add('hidden');
-          document.getElementById('onboardingScreen').classList.remove('hidden');
+          const lastTab = sessionStorage.getItem('sr_last_tab');
+          if (lastTab && (lastTab === 'input' || lastTab === 'list' || (lastTab === 'admin' && isAdminUser))) {
+            document.getElementById('onboardingScreen').classList.add('hidden');
+            document.getElementById('mainAppContainer').classList.remove('hidden');
+            switchTab(lastTab);
+          } else {
+            document.getElementById('onboardingScreen').classList.remove('hidden');
+          }
         }, 300);
       } catch (err) {
         document.body.innerHTML = `
