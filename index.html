@@ -362,46 +362,57 @@
       <!-- ================= TAB 3: PANEL ADMIN ================= -->
       <main id="panelAdmin" class="hidden space-y-3 animate-view">
         <div class="surface-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+          <div onclick="toggleAdminSection('adminControlBody', 'adminControlArrow')" class="flex items-center justify-between gap-2 cursor-pointer select-none">
             <div>
               <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">👑 Panel Kontrol Admin</h2>
               <p class="text-[11px] text-slate-400 mt-0.5">Kelola status sistem, persetujuan, ban, dan broadcast.</p>
             </div>
-            <span id="adminMaintBadge" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">ONLINE</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="adminMaintBadge" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">ONLINE</span>
+              <span id="adminControlArrow" class="text-xs text-slate-400 transition-transform duration-200 inline-block">▼</span>
+            </div>
           </div>
-          <div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-semibold text-white">🛠️ Mode Pemeliharaan</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Tutup akses supplier sementara saat update.</p>
+          <div id="adminControlBody" class="space-y-3 pt-2.5 border-t border-slate-800">
+            <div class="surface-inset rounded-xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-white">🛠️ Mode Pemeliharaan</div>
+                <p class="text-[11px] text-slate-400 mt-0.5">Tutup akses supplier sementara saat update.</p>
+              </div>
+              <button id="btnToggleMaint" onclick="toggleMaintenanceMode()" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Aktifkan</button>
             </div>
-            <button id="btnToggleMaint" onclick="toggleMaintenanceMode()" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Aktifkan</button>
-          </div>
-          <div class="grid grid-cols-4 gap-2">
-            <div class="surface-inset rounded-xl p-2.5 text-center">
-              <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Stok</div>
-              <div id="adminStatItems" class="text-sm font-bold font-mono text-sky-400 mt-0.5">0</div>
-            </div>
-            <div class="surface-inset rounded-xl p-2.5 text-center">
-              <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Server</div>
-              <div id="adminStatServers" class="text-sm font-bold font-mono text-emerald-400 mt-0.5">0</div>
-            </div>
-            <div class="surface-inset rounded-xl p-2.5 text-center">
-              <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Pending</div>
-              <div id="adminStatPending" class="text-sm font-bold font-mono text-amber-400 mt-0.5">0</div>
-            </div>
-            <div class="surface-inset rounded-xl p-2.5 text-center">
-              <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Banned</div>
-              <div id="adminStatBanned" class="text-sm font-bold font-mono text-red-400 mt-0.5">0</div>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="surface-inset rounded-xl p-2.5 text-center">
+                <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Stok</div>
+                <div id="adminStatItems" class="text-sm font-bold font-mono text-sky-400 mt-0.5">0</div>
+              </div>
+              <div class="surface-inset rounded-xl p-2.5 text-center">
+                <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Server</div>
+                <div id="adminStatServers" class="text-sm font-bold font-mono text-emerald-400 mt-0.5">0</div>
+              </div>
+              <div class="surface-inset rounded-xl p-2.5 text-center">
+                <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Pending</div>
+                <div id="adminStatPending" class="text-sm font-bold font-mono text-amber-400 mt-0.5">0</div>
+              </div>
+              <div class="surface-inset rounded-xl p-2.5 text-center">
+                <div class="text-[9.5px] text-slate-400 uppercase tracking-wider">Banned</div>
+                <div id="adminStatBanned" class="text-sm font-bold font-mono text-red-400 mt-0.5">0</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="surface-card rounded-xl p-1 grid grid-cols-4 gap-1 text-[10.5px] font-semibold">
-          <button id="admSubRecap" onclick="switchAdminSubTab('recap')" class="py-2 rounded-lg bg-amber-600 text-white transition">📊 Rekap</button>
-          <button id="admSubApprove" onclick="switchAdminSubTab('approve')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">✅ ACC (<span id="admPendingBadge">0</span>)</button>
-          <button id="admSubBan" onclick="switchAdminSubTab('ban')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">⛔ Ban</button>
-          <button id="admSubBroadcast" onclick="switchAdminSubTab('broadcast')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">📢 Info</button>
-        </div>
+        <div class="surface-card rounded-2xl p-2.5 space-y-2.5">
+          <div onclick="toggleAdminSection('adminTabsBody', 'adminTabsArrow')" class="flex items-center justify-between px-1.5 py-0.5 cursor-pointer select-none">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">📂 Menu Rekap &amp; Pengelolaan</span>
+            <span id="adminTabsArrow" class="text-xs text-slate-400 transition-transform duration-200 inline-block">▼</span>
+          </div>
+          <div id="adminTabsBody" class="space-y-3">
+            <div class="surface-inset rounded-xl p-1 grid grid-cols-4 gap-1 text-[10.5px] font-semibold">
+              <button id="admSubRecap" onclick="switchAdminSubTab('recap')" class="py-2 rounded-lg bg-amber-600 text-white transition">📊 Rekap</button>
+              <button id="admSubApprove" onclick="switchAdminSubTab('approve')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">✅ ACC (<span id="admPendingBadge">0</span>)</button>
+              <button id="admSubBan" onclick="switchAdminSubTab('ban')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">⛔ Ban</button>
+              <button id="admSubBroadcast" onclick="switchAdminSubTab('broadcast')" class="py-2 rounded-lg text-slate-400 hover:text-white transition">📢 Info</button>
+            </div>
 
         <div id="admPanelRecap" class="surface-card rounded-2xl p-4 space-y-3 animate-view">
           <div class="flex items-center justify-between gap-2">
@@ -448,6 +459,8 @@
           <textarea id="broadcastInput" rows="3" placeholder="Tulis pengumuman untuk seluruh supplier aktif..." class="w-full surface-inset rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
           <button onclick="sendBroadcast()" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition">🚀 Kirim Broadcast</button>
           <div id="broadcastHistory" class="space-y-1.5 pt-1"></div>
+        </div>
+          </div>
         </div>
 
         <div class="surface-card rounded-2xl p-4 space-y-2.5">
@@ -639,6 +652,14 @@
         : '<div class="text-slate-500 italic text-center py-2">Belum ada aktivitas tercatat.</div>';
     }
     function clearActivityLog() { activityLogs = []; renderActivityLog(); showToast('📝 Log aktivitas dibersihkan.'); }
+
+    function toggleAdminSection(bodyId, arrowId) {
+      const body = document.getElementById(bodyId);
+      const arrow = document.getElementById(arrowId);
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      if (arrow) arrow.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+    }
 
     function switchAdminSubTab(tab) {
       ['recap','approve','ban','broadcast'].forEach(t => {
