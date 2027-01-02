@@ -616,15 +616,62 @@
     let editingRowIndex = null, lastInputMeta = null, isMaintenance = false, adminFilter = 'all';
     let isAdminUser = false;
 
+    function getGameUnitConfig(gameName, sheetUnit) {
+      const name = String(gameName || '').toLowerCase();
+
+      // Per 1.000.000 (m): Aion 2 / SpiritVale
+      if (name.includes('aion') || name.includes('spiritvale')) {
+        return {
+          unit: 'Per 1.000.000 (m)',
+          guide: 'Satuan: Per 1.000.000 (m) · Contoh 100.000.000g ketik: 100'
+        };
+      }
+
+      // Per 1.000 (k): WOW MoP / Midnight / Lost Ark / Mistfall / Throne & Liberty / New World
+      if (
+        name.includes('mop') ||
+        name.includes('midnight') ||
+        name.includes('lost ark') ||
+        name.includes('mistfall') ||
+        name.includes('throne') ||
+        name.includes('new world')
+      ) {
+        return {
+          unit: 'Per 1.000 (k)',
+          guide: 'Satuan: Per 1.000 (k) · Contoh 1.000.000g ketik: 1000'
+        };
+      }
+
+      // Per 1 (Unit): WOW TBC / Forever / ERA / Hardcore
+      if (
+        name.includes('tbc') ||
+        name.includes('forever') ||
+        name.includes('era') ||
+        name.includes('hardcore')
+      ) {
+        return {
+          unit: 'Per 1 (Unit)',
+          guide: 'Satuan: Per 1 (Unit) · Contoh 10.000g ketik: 10000'
+        };
+      }
+
+      const fallback = (sheetUnit && sheetUnit !== 'Per 1') ? sheetUnit : 'Per 1 (Unit)';
+      return {
+        unit: fallback,
+        guide: `Satuan input: ${fallback}`
+      };
+    }
+
     function convertMasterRows(rows) {
       const map = {};
       (rows || []).forEach(r => {
         if (!map[r.game]) {
+          const cfg = getGameUnitConfig(r.game, r.satuan);
           map[r.game] = {
             name: r.game,
             icon: '🎮',
-            unit: r.satuan || 'Per 1',
-            guide: `Satuan input: ${r.satuan || 'Per 1'}`,
+            unit: cfg.unit,
+            guide: cfg.guide,
             regions: {}
           };
         }
